@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — Microgrid Lab</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Dashboard mockup with sample gauges, battery level and energy chart (static demo)." />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Microgrid Lab logo"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2bb673"/><stop offset="1" stop-color="#2aa7dd"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g1)"/><path d="M18 38c2-6 10-8 14-8s12 3 14 8c-5 7-19 8-28 0z" fill="#fff" opacity=".95"/></svg>
+        <h1>Microgrid Lab</h1>
+      </div>
+      <nav class="main-nav" aria-label="Primary">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">☰</button>
+        <ul id="navList" class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="dashboard" class="page active" role="region" aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title">Dashboard Mockup</h2>
+      <p class="muted">Overview dashboard with example visualizations. Numbers are illustrative only and intended to show layout and interaction patterns for a monitoring UI.</p>
+
+      <div class="dash-metrics" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+        <div class="card" style="min-width:180px;padding:12px">
+          <div class="small muted">Installed Capacity</div>
+          <div style="font-weight:800;font-size:18px">150 kW</div>
+        </div>
+        <div class="card" style="min-width:180px;padding:12px">
+          <div class="small muted">Battery Available</div>
+          <div style="font-weight:800;font-size:18px">200 kWh</div>
+        </div>
+        <div class="card" style="min-width:180px;padding:12px">
+          <div class="small muted">Current Output</div>
+          <div style="font-weight:800;font-size:18px">85 kW</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <h4>Power Generation</h4>
+          <div class="gauges">
+            <div class="gauge">
+              <svg viewBox="0 0 120 60" class="gauge-svg" data-value="68" aria-label="Solar generation gauge">
+                <defs></defs>
+                <path class="gauge-track" d="M10 55 A50 50 0 0 1 110 55" fill="none" stroke="#e6f3f9" stroke-width="12" stroke-linecap="round"></path>
+                <path class="gauge-fill" d="M10 55 A50 50 0 0 1 110 55" fill="none" stroke="#2bb673" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 999"></path>
+                <text x="60" y="36" class="gauge-label">Solar</text>
+                <text x="60" y="48" class="gauge-value">0 kW</text>
+              </svg>
+            </div>
+
+            <div class="gauge">
+              <svg viewBox="0 0 120 60" class="gauge-svg" data-value="42" aria-label="Wind generation gauge">
+                <path class="gauge-track" d="M10 55 A50 50 0 0 1 110 55" fill="none" stroke="#eef7ef" stroke-width="12" stroke-linecap="round"></path>
+                <path class="gauge-fill" d="M10 55 A50 50 0 0 1 110 55" fill="none" stroke="#2aa7dd" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 999"></path>
+                <text x="60" y="36" class="gauge-label">Wind</text>
+                <text x="60" y="48" class="gauge-value">0 kW</text>
+              </svg>
+            </div>
+
+            <div class="gauge">
+              <svg viewBox="0 0 120 60" class="gauge-svg" data-value="18" aria-label="Biomass generation gauge">
+                <path class="gauge-track" d="M10 55 A50 50 0 0 1 110 55" fill="none" stroke="#f8f7ec" stroke-width="12" stroke-linecap="round"></path>
+                <path class="gauge-fill" d="M10 55 A50 50 0 0 1 110 55" fill="none" stroke="#ffb857" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 999"></path>
+                <text x="60" y="36" class="gauge-label">Biomass</text>
+                <text x="60" y="48" class="gauge-value">0 kW</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <h4>Battery Storage Level</h4>
+          <div class="battery-wrap" aria-hidden="false">
+            <div class="battery">
+              <div class="battery-level" id="batteryLevel" style="width:60%"></div>
+              <div class="battery-tip"></div>
+            </div>
+            <div class="battery-text">
+              <strong id="batteryPct">60%</strong>
+              <span class="muted">Remaining</span>
+            </div>
+            <div class="battery-legend">
+              <span>Charge: <strong id="batteryKWh">12.0 kWh</strong></span>
+              <span>Capacity: <strong>20 kWh</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card chart-card">
+          <h4>Energy Consumption (Sample)</h4>
+          <canvas id="energyChart" width="600" height="240" role="img" aria-label="Energy consumption chart"></canvas>
+          <p class="muted small">Static example chart illustrating daily load profile. In a live system this would be populated from telemetry.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Microgrid Lab • Designed with ♻️</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
